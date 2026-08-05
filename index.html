@@ -1,0 +1,63 @@
+<html>
+    <head>
+        <script src="js/CryptoJS v3.1.2/rollups/aes.js"></script>
+        <script src="js/CryptoJS v3.1.2/components/aes-min.js"></script>
+        <script src="js/CryptoJS v3.1.2/components/core-min.js"></script>
+    </head>
+    <body style="text-align:center;">
+
+        <br />
+        <input type="password" name="input" id="input" style="width: 500px; height: 30px;" /><br /><br />
+        key: <input type="password" name="key" id="key" /><br /><br />
+        <button type="button" onclick="encrypt_str()">encrypt</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <button type="button" onclick="decrypt_str()">decrypt</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <button type="button" onclick="copyContentH5(input.value)">copy</button><br /><br />
+        <input type="text" name="output" id="output" style="width: 500px; height: 30px;" /><br />
+    </body>
+
+    <script>
+        var key = document.getElementById("key");
+        var input = document.getElementById("input");
+        var output = document.getElementById("output");
+        output.value = getQueryVariable("output");
+        function encrypt_str() {
+            output.value = CryptoJS.AES.encrypt(input.value, key.value).toString();
+        }
+        function decrypt_str(){
+            input.value = CryptoJS.AES.decrypt(output.value, key.value).toString(CryptoJS.enc.Utf8);
+        }
+        function copyContentH5(content) {
+            var copyDom = document.createElement('div');
+            copyDom.innerText=content;
+            copyDom.style.position='absolute';
+            copyDom.style.top='0px';
+            copyDom.style.right='-9999px';
+            document.body.appendChild(copyDom);
+            //创建选中范围
+            var range = document.createRange();
+            range.selectNode(copyDom);
+            //移除剪切板中内容
+            window.getSelection().removeAllRanges();
+            //添加新的内容到剪切板
+            window.getSelection().addRange(range);
+            //复制
+            var successful = document.execCommand('copy');
+            copyDom.parentNode.removeChild(copyDom);
+            try{
+                var msg = successful ? "successful" : "failed";
+                console.log('Copy command was : ' + msg);
+            } catch(err){
+                console.log('Oops , unable to copy!');
+            }
+        }
+        function getQueryVariable(variable) {
+            var query = window.location.search.substring(1);
+            var vars = query.split("&");
+            for (var i=0;i<vars.length;i++) {
+                var pair = vars[i].split("=");
+                if(pair[0] == variable){return pair[1];}
+            }
+            return(false);
+        }
+    </script>
+</html>
